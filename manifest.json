@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Get Rick'd!",
+    "description": "Get Rick'd! A Chrome extension where you can get Rick Rolled just by getting an Instagram notification!",
+    "version":"0.1.0",
+    "permissions": ["storage, tabs"],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://www.instagram.com/*"],
+            "js": ["content.js"]
+        }
+    ]
+}
